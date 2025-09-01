@@ -6,13 +6,13 @@
   <title>Weather App</title>
   <style>
     :root {
-      --bg: #0f172a;         /* slate-900 */
-      --card: #111827;       /* gray-900 */
-      --muted: #94a3b8;      /* slate-400 */
-      --text: #e5e7eb;       /* gray-200 */
-      --accent: #22d3ee;     /* cyan-400 */
-      --bad: #ef4444;        /* red-500 */
-      --good: #22c55e;       /* green-500 */
+      --bg: #0f172a;         
+      --card: #111827;       
+      --muted: #94a3b8;      
+      --text: #e5e7eb;       
+      --accent: #22d3ee;     
+      --bad: #ef4444;        
+      --good: #22c55e;       
       --shadow: 0 10px 30px rgba(0,0,0,.35);
     }
 
@@ -195,11 +195,7 @@
   </main>
 
   <script>
-    // ====== Configure your API key ======
     const API_KEY = "d22ac74bac325d3c2dd4c4bd61f4dca7";
- // ← Replace with your key
-
-    // ====== Helpers ======
     const $ = (sel) => document.querySelector(sel);
     const formatDate = (unix, tzSeconds) => {
       try {
@@ -209,7 +205,7 @@
     };
     const byId = (id, v) => { const el = $(id); if (!el) return; el.textContent = v; };
 
-    let units = "metric"; // or "imperial"
+    let units = "metric"; 
 
     function setUnitUI() {
       $("#unitMetric").classList.toggle("active", units === "metric");
@@ -279,7 +275,6 @@
       }
     }
 
-    // ====== Events ======
     $("#searchBtn").addEventListener("click", async () => {
       const city = $("#cityInput").value.trim();
       if (!city) return showError("Please type a city name.");
@@ -306,7 +301,6 @@
     $("#unitMetric").addEventListener("click", async () => {
       if (units === "metric") return;
       units = "metric"; setUnitUI();
-      // re-fetch for current selection if city is present on screen
       const city = $("#cityLabel").textContent.split(",")[0];
       if (city && city !== "—") $("#searchBtn").click();
     });
@@ -316,10 +310,7 @@
       const city = $("#cityLabel").textContent.split(",")[0];
       if (city && city !== "—") $("#searchBtn").click();
     });
-
-    // ====== Optional: initial city ======
-    // Uncomment to load a default city on first open
-    // fetchWeather({ city: "Ahmedabad" }).then(renderCurrent);
   </script>
 </body>
+
 </html>
